@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <RootNamespace>AgenciaViajes</RootNamespace>
+    <AssemblyName>AgenciaViajes</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- SQLite: NuGet lo restaura solo al abrir/compilar el proyecto -->
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="8.0.11" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Base de datos: Copy to Output Directory = Copy if newer -->
+    <None Update="agencia.db">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>

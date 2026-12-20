@@ -1,0 +1,332 @@
+﻿<Window x:Class="AgenciaViajes.Ventanas.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Agencia de viajes" Height="820" Width="1360" MinHeight="700" MinWidth="1200"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource FondoApp}" FontSize="14">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- ================= CABECERA ================= -->
+        <Border Grid.Row="0" Background="{StaticResource ColorCabecera}" Padding="16,10">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Style="{StaticResource Icono}" Text="&#xE709;" FontSize="30"
+                           Foreground="White" Margin="0,0,12,0"/>
+                <TextBlock Text="Agencia de viajes" FontSize="24" FontWeight="Bold"
+                           Foreground="White" VerticalAlignment="Center"/>
+                <TextBlock Text="Gestión de destinos y viajes" FontSize="14" Foreground="#CBE8E4"
+                           VerticalAlignment="Center" Margin="18,4,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <!-- ================= CONTENIDO (3 columnas) ================= -->
+        <Grid Grid.Row="1" Margin="5">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="290"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="440"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- == Columna 1: listado principal (Destinos) == -->
+            <Border Grid.Column="0" Style="{StaticResource Tarjeta}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,8">
+                        <TextBlock Style="{StaticResource Icono}" Text="&#xE707;"
+                                   Foreground="{StaticResource ColorTitulo}"/>
+                        <TextBlock Style="{StaticResource Titulo}" Text="Destinos"/>
+                    </StackPanel>
+
+                    <TextBlock Grid.Row="1" Text="Buscar destino" Style="{StaticResource Etiqueta}"/>
+                    <TextBox x:Name="txtBuscarDestino" Grid.Row="2"
+                             ToolTip="Escribe parte de la ciudad o del país para filtrar la lista"
+                             TextChanged="txtBuscarDestino_TextChanged"/>
+
+                    <ListBox x:Name="lbDestinos" Grid.Row="3" Margin="0,6,0,0"
+                             DisplayMemberPath="Etiqueta" SelectedValuePath="Id"
+                             BorderBrush="{StaticResource BordeTarjeta}"
+                             SelectionChanged="lbDestinos_SelectionChanged">
+                        <ListBox.ItemContainerStyle>
+                            <Style TargetType="ListBoxItem">
+                                <Setter Property="Padding" Value="8,7"/>
+                            </Style>
+                        </ListBox.ItemContainerStyle>
+                    </ListBox>
+
+                    <Button x:Name="btnVerTodos" Grid.Row="4" Style="{StaticResource BotonAzul}"
+                            Margin="0,8,0,0" Click="btnVerTodos_Click"
+                            ToolTip="Quita la selección y muestra los viajes de todos los destinos">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource Icono}" Text="&#xE8FD;"/>
+                            <TextBlock Text="Ver todos los viajes"/>
+                        </StackPanel>
+                    </Button>
+                </Grid>
+            </Border>
+
+            <!-- == Columna 2: listado sincronizado (Viajes) == -->
+            <Border Grid.Column="1" Style="{StaticResource Tarjeta}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,8">
+                        <TextBlock Style="{StaticResource Icono}" Text="&#xE774;"
+                                   Foreground="{StaticResource ColorTitulo}"/>
+                        <TextBlock x:Name="txtTituloViajes" Style="{StaticResource Titulo}" Text="Todos los viajes"/>
+                    </StackPanel>
+
+                    <!-- Filtros: texto + precio máximo -->
+                    <Grid Grid.Row="1" Margin="0,0,0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="24"/>
+                            <ColumnDefinition Width="250"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource Icono}" Text="&#xE721;" FontSize="14"/>
+                                <TextBlock Text="Buscar viaje por nombre" Style="{StaticResource Etiqueta}"/>
+                            </StackPanel>
+                            <TextBox x:Name="txtBuscarViaje"
+                                     ToolTip="Filtra los viajes mientras escribes"
+                                     TextChanged="txtBuscarViaje_TextChanged"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2">
+                            <TextBlock x:Name="txtPrecioMaxEtiqueta" Style="{StaticResource Etiqueta}"
+                                       Text="Precio máximo: sin límite"/>
+                            <Slider x:Name="sldPrecioMax" Minimum="0" Maximum="5000" Value="5000"
+                                    TickFrequency="100" IsSnapToTickEnabled="True" Margin="0,8,0,0"
+                                    ToolTip="Arrastra hacia la izquierda para ver solo viajes más baratos"
+                                    ValueChanged="sldPrecioMax_ValueChanged"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <DataGrid x:Name="dgViajes" Grid.Row="2"
+                              AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False"
+                              SelectionMode="Single" SelectionUnit="FullRow"
+                              HeadersVisibility="Column" GridLinesVisibility="Horizontal"
+                              HorizontalGridLinesBrush="#E2ECEA" RowHeight="36"
+                              ColumnHeaderStyle="{StaticResource CabeceraColumna}"
+                              BorderBrush="{StaticResource BordeTarjeta}" Background="White"
+                              SelectionChanged="dgViajes_SelectionChanged">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Viaje" Binding="{Binding Nombre}" Width="*"
+                                                ElementStyle="{StaticResource CeldaTexto}"/>
+                            <DataGridTextColumn Header="Destino" Binding="{Binding DestinoNombre}" Width="105"
+                                                ElementStyle="{StaticResource CeldaTexto}"/>
+                            <DataGridTemplateColumn Header="Precio" Width="100">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Border Background="{Binding Precio, Converter={StaticResource PrecioABrush}}"
+                                                CornerRadius="4" Margin="4,3" Padding="6,2">
+                                            <TextBlock Text="{Binding Precio, StringFormat={}{0:N0} €}"
+                                                       HorizontalAlignment="Center" FontWeight="SemiBold"/>
+                                        </Border>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTextColumn Header="Salida" Binding="{Binding Fecha, StringFormat={}{0:dd/MM/yyyy}}" Width="100"
+                                                ElementStyle="{StaticResource CeldaTexto}"/>
+                            <DataGridTextColumn Header="Días" Binding="{Binding DuracionDias}" Width="60"
+                                                ElementStyle="{StaticResource CeldaTexto}"/>
+                            <DataGridTextColumn Header="Plazas" Binding="{Binding Plazas}" Width="70"
+                                                ElementStyle="{StaticResource CeldaTexto}"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <!-- Leyenda de colores del precio -->
+                    <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="0,8,0,0">
+                        <TextBlock Text="Precio:" Style="{StaticResource Etiqueta}" FontWeight="SemiBold"/>
+                        <Border Background="#CDEFD8" CornerRadius="4" Padding="8,2" Margin="0,0,6,0">
+                            <TextBlock Text="menos de 600 €" FontSize="13"/>
+                        </Border>
+                        <Border Background="#FFE9B8" CornerRadius="4" Padding="8,2" Margin="0,0,6,0">
+                            <TextBlock Text="600 - 1.499 €" FontSize="13"/>
+                        </Border>
+                        <Border Background="#F8CFCF" CornerRadius="4" Padding="8,2">
+                            <TextBlock Text="1.500 € o más" FontSize="13"/>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- == Columna 3: paneles de edición == -->
+            <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+
+                    <!-- Panel: editar destino -->
+                    <Border Style="{StaticResource TarjetaEdicion}">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource Icono}" Text="&#xE70F;"
+                                           Foreground="{StaticResource ColorTituloEdicion}"/>
+                                <TextBlock Style="{StaticResource Titulo}" Text="Editar destino"
+                                           Foreground="{StaticResource ColorTituloEdicion}"/>
+                            </StackPanel>
+                            <TextBlock x:Name="txtModoDestino" Style="{StaticResource Modo}" Text="Nuevo destino"/>
+
+                            <Grid Margin="0,4,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="95"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <TextBlock Grid.Row="0" Text="Nombre" Style="{StaticResource Etiqueta}"/>
+                                <TextBox x:Name="txtNombreDestino" Grid.Row="0" Grid.Column="1" MaxLength="60"
+                                         ToolTip="Ciudad o lugar del destino (obligatorio)"/>
+
+                                <TextBlock Grid.Row="1" Text="País" Style="{StaticResource Etiqueta}"/>
+                                <TextBox x:Name="txtPaisDestino" Grid.Row="1" Grid.Column="1" MaxLength="60"/>
+
+                                <TextBlock Grid.Row="2" Text="Continente" Style="{StaticResource Etiqueta}"/>
+                                <ComboBox x:Name="cmbContinente" Grid.Row="2" Grid.Column="1"/>
+                            </Grid>
+
+                            <UniformGrid Columns="3" Margin="0,8,0,0">
+                                <Button x:Name="btnGuardarDestino" Style="{StaticResource BotonVerde}"
+                                        Click="btnGuardarDestino_Click"
+                                        ToolTip="Guarda el destino: lo añade si es nuevo o lo actualiza si lo estás editando">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource Icono}" Text="&#xE74E;"/>
+                                        <TextBlock Text="Guardar"/>
+                                    </StackPanel>
+                                </Button>
+                                <Button x:Name="btnLimpiarDestino" Style="{StaticResource BotonAzul}"
+                                        Click="btnLimpiarDestino_Click"
+                                        ToolTip="Vacía el formulario para añadir un destino nuevo">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource Icono}" Text="&#xE894;"/>
+                                        <TextBlock Text="Limpiar"/>
+                                    </StackPanel>
+                                </Button>
+                                <Button x:Name="btnEliminarDestino" Style="{StaticResource BotonRojo}"
+                                        Click="btnEliminarDestino_Click"
+                                        ToolTip="Elimina el destino seleccionado (y sus viajes)">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource Icono}" Text="&#xE74D;"/>
+                                        <TextBlock Text="Eliminar"/>
+                                    </StackPanel>
+                                </Button>
+                            </UniformGrid>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Panel: editar viaje -->
+                    <Border Style="{StaticResource TarjetaEdicion}">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource Icono}" Text="&#xE70F;"
+                                           Foreground="{StaticResource ColorTituloEdicion}"/>
+                                <TextBlock Style="{StaticResource Titulo}" Text="Editar viaje"
+                                           Foreground="{StaticResource ColorTituloEdicion}"/>
+                            </StackPanel>
+                            <TextBlock x:Name="txtModoViaje" Style="{StaticResource Modo}" Text="Nuevo viaje"/>
+
+                            <Grid Margin="0,4,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="95"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <TextBlock Grid.Row="0" Text="Nombre" Style="{StaticResource Etiqueta}"/>
+                                <TextBox x:Name="txtNombreViaje" Grid.Row="0" Grid.Column="1" MaxLength="80"
+                                         ToolTip="Nombre comercial del viaje (obligatorio)"/>
+
+                                <TextBlock Grid.Row="1" Text="Destino" Style="{StaticResource Etiqueta}"/>
+                                <ComboBox x:Name="cmbDestinoViaje" Grid.Row="1" Grid.Column="1"
+                                          DisplayMemberPath="Etiqueta" SelectedValuePath="Id"/>
+
+                                <TextBlock Grid.Row="2" Text="Precio (€)" Style="{StaticResource Etiqueta}"/>
+                                <TextBox x:Name="txtPrecio" Grid.Row="2" Grid.Column="1" MaxLength="10"
+                                         ToolTip="Precio por persona. Usa coma para los decimales (ej. 1299,50)"/>
+
+                                <TextBlock Grid.Row="3" Text="Salida" Style="{StaticResource Etiqueta}"/>
+                                <DatePicker x:Name="dpFecha" Grid.Row="3" Grid.Column="1"
+                                            ToolTip="Fecha de salida del viaje"/>
+
+                                <Grid Grid.Row="4" Grid.ColumnSpan="2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="95"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="Días" Style="{StaticResource Etiqueta}"/>
+                                    <TextBox x:Name="txtDias" Grid.Column="1" MaxLength="3"
+                                             PreviewTextInput="SoloNumeros_PreviewTextInput"/>
+                                    <TextBlock Grid.Column="2" Text="Plazas" Style="{StaticResource Etiqueta}" Margin="14,0,8,0"/>
+                                    <TextBox x:Name="txtPlazas" Grid.Column="3" MaxLength="4"
+                                             PreviewTextInput="SoloNumeros_PreviewTextInput"/>
+                                </Grid>
+                            </Grid>
+
+                            <UniformGrid Columns="3" Margin="0,8,0,0">
+                                <Button x:Name="btnGuardarViaje" Style="{StaticResource BotonVerde}"
+                                        Click="btnGuardarViaje_Click"
+                                        ToolTip="Guarda el viaje: lo añade si es nuevo o lo actualiza si lo estás editando">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource Icono}" Text="&#xE74E;"/>
+                                        <TextBlock Text="Guardar"/>
+                                    </StackPanel>
+                                </Button>
+                                <Button x:Name="btnLimpiarViaje" Style="{StaticResource BotonAzul}"
+                                        Click="btnLimpiarViaje_Click"
+                                        ToolTip="Vacía el formulario para añadir un viaje nuevo">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource Icono}" Text="&#xE894;"/>
+                                        <TextBlock Text="Limpiar"/>
+                                    </StackPanel>
+                                </Button>
+                                <Button x:Name="btnEliminarViaje" Style="{StaticResource BotonRojo}"
+                                        Click="btnEliminarViaje_Click"
+                                        ToolTip="Elimina el viaje seleccionado de la lista">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource Icono}" Text="&#xE74D;"/>
+                                        <TextBlock Text="Eliminar"/>
+                                    </StackPanel>
+                                </Button>
+                            </UniformGrid>
+                        </StackPanel>
+                    </Border>
+
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+
+        <!-- ================= BARRA DE ESTADO ================= -->
+        <Border Grid.Row="2" Background="#E2ECEA" Padding="14,6">
+            <TextBlock x:Name="txtEstado" FontSize="13" Text="Listo"/>
+        </Border>
+    </Grid>
+</Window>

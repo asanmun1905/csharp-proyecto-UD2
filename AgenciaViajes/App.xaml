@@ -1,0 +1,135 @@
+﻿<Application x:Class="AgenciaViajes.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:conv="clr-namespace:AgenciaViajes.Converters"
+             StartupUri="Ventanas/MainWindow.xaml">
+    <Application.Resources>
+
+        <!-- ===== Paleta de colores ===== -->
+        <SolidColorBrush x:Key="FondoApp" Color="#F2F7F6"/>
+        <SolidColorBrush x:Key="ColorCabecera" Color="#135D54"/>
+        <SolidColorBrush x:Key="ColorTitulo" Color="#124E47"/>
+        <SolidColorBrush x:Key="BordeTarjeta" Color="#C6DCD8"/>
+        <SolidColorBrush x:Key="FondoEdicion" Color="#FDF4E7"/>
+        <SolidColorBrush x:Key="BordeEdicion" Color="#E7CFAF"/>
+        <SolidColorBrush x:Key="ColorTituloEdicion" Color="#7C511A"/>
+        <SolidColorBrush x:Key="VerdeGuardar" Color="#2A9456"/>
+        <SolidColorBrush x:Key="AzulLimpiar" Color="#2B6CB0"/>
+        <SolidColorBrush x:Key="RojoEliminar" Color="#D14343"/>
+
+        <!-- Convierte el precio en un color de fondo (barato / medio / caro) -->
+        <conv:PrecioABrushConverter x:Key="PrecioABrush"/>
+
+        <!-- ===== Estilos de texto ===== -->
+        <Style x:Key="Titulo" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="17"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="{StaticResource ColorTitulo}"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+
+        <Style x:Key="Etiqueta" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,0,8,0"/>
+        </Style>
+
+        <Style x:Key="Modo" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontStyle" Value="Italic"/>
+            <Setter Property="Foreground" Value="{StaticResource ColorTituloEdicion}"/>
+            <Setter Property="Margin" Value="0,2,0,4"/>
+        </Style>
+
+        <!-- Icono de Segoe MDL2 Assets -->
+        <Style x:Key="Icono" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,0,8,0"/>
+        </Style>
+
+        <Style x:Key="CeldaTexto" TargetType="TextBlock">
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="6,0"/>
+        </Style>
+
+        <!-- ===== Tarjetas (paneles) ===== -->
+        <Style x:Key="Tarjeta" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BordeTarjeta}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="Padding" Value="12"/>
+            <Setter Property="Margin" Value="5"/>
+        </Style>
+
+        <!-- Panel de edición: fondo diferenciado -->
+        <Style x:Key="TarjetaEdicion" TargetType="Border" BasedOn="{StaticResource Tarjeta}">
+            <Setter Property="Background" Value="{StaticResource FondoEdicion}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BordeEdicion}"/>
+        </Style>
+
+        <!-- ===== Controles de formulario (espaciado) ===== -->
+        <Style TargetType="TextBox">
+            <Setter Property="Margin" Value="0,4"/>
+            <Setter Property="Padding" Value="4,5"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        <Style TargetType="ComboBox">
+            <Setter Property="Margin" Value="0,4"/>
+            <Setter Property="Padding" Value="6,5"/>
+        </Style>
+        <Style TargetType="DatePicker">
+            <Setter Property="Margin" Value="0,4"/>
+            <Setter Property="Padding" Value="4,5"/>
+        </Style>
+
+        <!-- ===== Botones ===== -->
+        <Style x:Key="BotonAccion" TargetType="Button">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="8,8"/>
+            <Setter Property="Margin" Value="4"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="borde" Background="{TemplateBinding Background}"
+                                CornerRadius="8" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="borde" Property="Opacity" Value="0.85"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="borde" Property="Opacity" Value="0.45"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="BotonVerde" TargetType="Button" BasedOn="{StaticResource BotonAccion}">
+            <Setter Property="Background" Value="{StaticResource VerdeGuardar}"/>
+        </Style>
+        <Style x:Key="BotonAzul" TargetType="Button" BasedOn="{StaticResource BotonAccion}">
+            <Setter Property="Background" Value="{StaticResource AzulLimpiar}"/>
+        </Style>
+        <Style x:Key="BotonRojo" TargetType="Button" BasedOn="{StaticResource BotonAccion}">
+            <Setter Property="Background" Value="{StaticResource RojoEliminar}"/>
+        </Style>
+
+        <!-- Cabecera de las columnas del DataGrid -->
+        <Style x:Key="CabeceraColumna" TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="#EAF4F2"/>
+            <Setter Property="Foreground" Value="{StaticResource ColorTitulo}"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Padding" Value="8,6"/>
+        </Style>
+
+    </Application.Resources>
+</Application>
